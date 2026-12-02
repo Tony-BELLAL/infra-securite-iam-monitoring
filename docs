@@ -1,3 +1,7 @@
+# Architecture Globale
+
+Voici le schéma de l'infrastructure 
+```mermaid
 flowchart TD
     %% Zones externes
     User["Utilisateur / Admin Distant"]
