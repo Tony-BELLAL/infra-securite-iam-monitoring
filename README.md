@@ -22,7 +22,7 @@ Projet scolaire d'architecture, de déploiement et de sécurisation d'une infras
 
 ```text
 ├── docs/                # Architecture globale, stratégie de sauvegarde/réplication et audit PingCastle
-├── cloud-init/          # Modèles de provisionnement automatisé (anonymisés)
+├── cloud-init/          # Modèles de provisionnement automatisé
 ├── reseau-et-flux/      # Règles firewall, gestion des ports, DNS, proxy/reverse proxy et VPN
 ├── securite-iam/        # Configuration Keycloak, Teleport, Fail2ban et durcissement
 └── supervision/         # Métrologie et tableaux de bord Zabbix & Grafana
