@@ -1,6 +1,6 @@
 # Documentation Générale — Architecture & Résilience
 
-## 1. Vue d'ensemble de l'Infrastructure
+# 1. Vue d'ensemble de l'Infrastructure
 
 L'objectif de ce projet est de **sécuriser l'accès aux applications internes et aux VMs du Système d'Information (SI)** via une segmentation réseau stricte, un contrôle d'accès centralisé (Reverse Proxy + Keycloak SSO) et un bastion d'administration audité (VPN + Teleport).
 
@@ -100,3 +100,45 @@ flowchart TB
     style Virt fill:#6d28d9,stroke:#ede9fe,stroke-width:1.5px,color:#ffffff
     style Backup fill:#7e22ce,stroke:#f3e8ff,stroke-width:1.5px,color:#ffffff
     style Repl fill:#581c87,stroke:#f3e8ff,stroke-width:1.5px,color:#ffffff
+```
+
+# 2. Segmentation & Plan d'Adressage
+
+| **Zone** | **Sous-réseau** | **Rôle & Services hébergés** |
+| --- | --- | --- |
+| ADMIN | 10.10.10.0/24 | Bastion Teleport, rebond d'administration sécurisé |
+| SERVEURS (SI) | 10.10.20.0/24 | Active Directory, DNS, Keycloak, VMs Applications, Zabbix, Grafana |
+| DMZ | 10.10.30.0/24 | Reverse Proxy, Serveur Web, Proxy, Fail2ban |
+| VPN | 10.10.99.0/24 | Pool d'adresses attribuées aux clients distants authentifiés |
+
+# 3. Choix d'Architecture & Justification
+
+**Sécurisation de l'accès aux applications internes & VMs :**
+
+Aucune machine interne n'est exposée directement sur Internet. Les flux applicatifs passent par le Reverse Proxy avec authentification Keycloak (SSO), et les accès d'administration transitent par le VPN puis le bastion Teleport.
+
+**Isolation & Durcissement :**
+
+Segmentation réseau par zones, filtrage strict au pare-feu, fermeture des ports non nécessaires et bannissement automatique via Fail2ban.
+
+**Standardisation :**
+
+Provisionnement automatisé des machines virtuelles via templates et Cloud-Init.
+
+**Observabilité :**
+
+Supervision centralisée des hôtes et services avec Zabbix et tableaux de bord Grafana.
+
+# 4. Sauvegarde, Réplication & Continuité d'Activité (PRA)
+
+**Redondance & Réplication :**
+
+Réplication des machines virtuelles critiques et des composants essentiels (annuaire AD/DNS) pour éviter tout point de défaillance unique.
+
+**Sauvegardes planifiées :**
+
+Sauvegardes régulières vers un stockage dédié isolé avec politique de rétention glissante (quotidienne / hebdomadaire).
+
+**Tests de restauration :**
+
+Validation périodique de l'intégrité des sauvegardes afin de garantir la reprise d'activité en cas d'incident.
