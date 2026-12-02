@@ -1,0 +1,41 @@
+# Fichiers sensibles & secrets
+*.env
+.env.*
+*.pem
+*.key
+*.crt
+*.csr
+*.p12
+*.pfx
+*.ovpn
+*.wg
+*secret*
+*password*
+*credentials*
+
+# Sauvegardes, dumps & images disque lourdes
+*.bak
+*.backup
+*.dump
+*.sql
+*.qcow2
+*.vmdk
+*.vhd
+*.vhdx
+*.ova
+*.ovf
+*.iso
+*.tar.gz
+*.zip
+
+# Journaux & fichiers temporaires
+*.log
+*.tmp
+*.swp
+*~
+
+# Systèmes d'exploitation & éditeurs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
