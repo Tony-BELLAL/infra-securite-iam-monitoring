@@ -133,7 +133,7 @@ Supervision centralisée des hôtes et services avec Zabbix et tableaux de bord 
 
 **Redondance & Réplication :**
 
-Réplication des machines virtuelles critiques et des composants essentiels (annuaire AD/DNS) pour éviter tout point de défaillance unique.
+Réplication des machines virtuelles critiques et des composants essentiels (annuaire AD/DNS/pare-feu) pour éviter tout point de défaillance unique.
 
 **Sauvegardes planifiées :**
 
