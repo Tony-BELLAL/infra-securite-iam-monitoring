@@ -1,3 +1,8 @@
+![Virtualisation](https://img.shields.io/badge/Virtualisation-XCP--ng-blue)
+![Sécurité & IAM](https://img.shields.io/badge/S%C3%A9curit%C3%A9-AD%20%7C%20Keycloak%20%7C%20Teleport-red)
+![Supervision](https://img.shields.io/badge/Supervision-Zabbix%20%7C%20Grafana-orange)
+![Statut](https://img.shields.io/badge/Statut-Document%C3%A9-brightgreen)
+
 # Infrastructure Virtualisée, Sécurité, IAM & Supervision
 
 # Objectif du Projet
