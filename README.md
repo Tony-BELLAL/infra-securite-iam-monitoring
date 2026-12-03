@@ -21,8 +21,8 @@ Projet scolaire d'architecture, de déploiement et de sécurisation d'une infras
 ## Organisation du Dépôt
 
 ```text
-├── docs/                # Architecture globale, stratégie de sauvegarde/réplication
-├── cloud-init/          # Modèles de provisionnement automatisé
-├── reseau-et-flux/      # Règles firewall, gestion des ports, DNS, proxy/reverse proxy et VPN
-├── securite-iam/        # Configuration Keycloak, Teleport, Fail2ban et durcissement
-└── supervision/         # Métrologie et tableaux de bord Zabbix & Grafana
+├── docs/          
+├── automatisation/     
+├── reseau-et-flux/  
+├── securite-iam/     
+└── supervision/     
