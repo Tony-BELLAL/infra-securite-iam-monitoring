@@ -1,6 +1,6 @@
 # Infrastructure Virtualisée, Sécurité, IAM & Supervision
 
-# 🎯 Objectif du Projet
+# Objectif du Projet
 
 Ce dépôt documente la conception, le déploiement et le durcissement d'une infrastructure Système d'Information (SI) virtualisée sous **XCP-ng**.
 
@@ -16,17 +16,17 @@ L'objectif principal est de **sécuriser l'accès aux applications internes et a
 
 **Industrialisation des déploiements** et **observabilité temps réel**
 
-# 📂 Structure de la Documentation
+# Structure de la Documentation
 
 | **Document** | **Périmètre & Contenu** |
 | --- | --- |
-| 📄 docs.md | Architecture Générale & Résilience : Schéma global des flux, plan d'adressage anonymisé, justifications techniques, sauvegardes et Plan de Reprise d'Activité (PRA). |
-| ⚙️ automatisation.md | Provisionnement sur XCP-ng : Préparation des templates OS, déploiement automatisé Linux (Cloud-Init) et Windows Server (Cloudbase-Init / Sysprep). |
-| 🌐 reseau-et-flux.md | Réseau & Matrice des Flux : Segmentation VLAN, DNS interne, Reverse Proxy, Proxy sortant, VPN, matrice pare-feu (DENY ALL par défaut) et fermeture des ports. |
-| 🔐 securite-iam.md | Sécurité, IAM & Durcissement : Fédération Active Directory / Keycloak (SSO), bastion Teleport, audit AD avec PingCastle et protection active Fail2ban. |
-| 📊 supervision.md | Observabilité & Alerting : Collecte de métriques via Zabbix, tableaux de bord Grafana, seuils de criticité et procédure de réponse à incident. |
+| docs.md | Architecture Générale & Résilience : Schéma global des flux, plan d'adressage anonymisé, justifications techniques, sauvegardes et Plan de Reprise d'Activité (PRA). |
+| automatisation.md | Provisionnement sur XCP-ng : Préparation des templates OS, déploiement automatisé Linux (Cloud-Init) et Windows Server (Cloudbase-Init / Sysprep). |
+| reseau-et-flux.md | Réseau & Matrice des Flux : Segmentation VLAN, DNS interne, Reverse Proxy, Proxy sortant, VPN, matrice pare-feu (DENY ALL par défaut) et fermeture des ports. |
+| securite-iam.md | Sécurité, IAM & Durcissement : Fédération Active Directory / Keycloak (SSO), bastion Teleport, audit AD avec PingCastle et protection active Fail2ban. |
+| supervision.md | Observabilité & Alerting : Collecte de métriques via Zabbix, tableaux de bord Grafana, seuils de criticité et procédure de réponse à incident. |
 
-# 🛠️ Stack Technique
+# Stack Technique
 
 **Hyperviseur & Gestion :**
 
@@ -48,6 +48,6 @@ Active Directory, Keycloak (OIDC/SAML), Bastion Teleport, PingCastle, Fail2ban
 
 Zabbix Server / Agent 2, Grafana
 
-# 🔒 Note de Sécurité
+# Note de Sécurité
 
 Toutes les adresses IP, noms de domaine, clés publiques et configurations présentés dans cette documentation ont été **anonymisés** afin de préserver la confidentialité des environnements réels tout en illustrant fidèlement l'architecture mise en œuvre.
