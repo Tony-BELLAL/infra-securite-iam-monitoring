@@ -37,6 +37,7 @@ Pour éviter les installations manuelles répétitives et garantir des configura
 ## 3. Exemples de Configurations Automatisées (Anonymisées)
 
 ### A. Cloud-Init pour VM Linux (user-data.yaml)
+```yaml
 #cloud-config
 hostname: srv-linux-01
 manage_etc_hosts: true
@@ -67,26 +68,30 @@ runcmd:
   - sed -i 's/^#PermitRootLogin.*/PermitRootLogin no/' /etc/ssh/sshd_config
   - sed -i 's/^#PasswordAuthentication.*/PasswordAuthentication no/' /etc/ssh/sshd_config
   - systemctl restart sshd
+```
 
 ### B. Cloudbase-Init pour VM Windows Server (user-data.ps1)
+
+```PowerShell
 #ps1_sysnative
 # Configuration réseau, durcissement de base et jonction Active Directory
 
-1. Renommage de la machine si nécessaire
+#1. Renommage de la machine si nécessaire
 $NewHostname = "SRV-WIN-01"
 if ($env:COMPUTERNAME -ne$NewHostname) {
     Rename-Computer -NewName $NewHostname -Force
 }
 
-2. Activation du pare-feu Windows sur tous les profils
+#2. Activation du pare-feu Windows sur tous les profils
 Set-NetFirewallProfile -Profile Domain,Public,Private -Enabled True
 
-3. Démarrage automatique de l'agent de supervision Zabbix
+#3. Démarrage automatique de l'agent de supervision Zabbix
 Set-Service -Name "Zabbix Agent 2" -StartupType Automatic
 Start-Service -Name "Zabbix Agent 2"
 
-4. Jonction au domaine Active Directory (identifiants injectés via coffre/variables sécurisées)
-# Add-Computer -DomainName "infra.local" -OUPath "OU=Serveurs,DC=infra,DC=local" -Credential $Cred -Restart -Force
+#4. Jonction au domaine Active Directory (identifiants injectés via coffre/variables sécurisées)
+Add-Computer -DomainName "infra.local" -OUPath "OU=Serveurs,DC=infra,DC=local" -Credential $Cred -Restart -Force
+```
 
 ## 4. Workflow Complet de Déploiement
  * Sélection du Template dans Xen Orchestra (Template-Linux-CloudInit ou Template-WinServer-Cloudbase).
